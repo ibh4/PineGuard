@@ -1,0 +1,33 @@
+id: pineguard
+name: PineGuard
+name[zh]: 松果守护
+version: 0.4.0
+icon: icon.png
+author: PineGuard
+desc: Local pose alert and optional event review
+desc[zh]: 本地姿态预警与事件复盘
+files:
+  - main.py
+  - guard.py
+  - feed.py
+  - fall.py
+  - screen.py
+  - review.py
+  - icon.png
+  - test.wav
+  - alarm.wav
+  - app.yaml
+  - check.wav
+  - clear.wav
+  - closed.wav
+  - done.wav
+  - drill.wav
+  - error.wav
+  - failed.wav
+  - help.wav
+  - history.wav
+  - review.wav
+  - start.wav
+  - stop.wav
+  - suspect.wav
+  - welcome.wav

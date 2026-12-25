@@ -1,0 +1,242 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>松果守护 · 事件中心</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f7f8;color:#162b37;margin:0;font:15px/1.65 system-ui,-apple-system,sans-serif;--mint:#08775f;--dim:#536779;--line:#dbe5e9}
+main,header{max-width:1350px;margin:auto;padding:0 3%}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{min-height:82px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}
+h1{font-size:21px;display:flex;align-items:center;gap:12px}
+h2{font-size:17px}
+small,.dim{color:var(--dim);font-size:13px}
+b,.mint{color:var(--mint)}
+button,input,a{font:inherit;border-radius:10px;padding:9px 15px;border:1px solid #cddbe0;color:#223e4b;background:#ffffff;text-decoration:none;cursor:pointer;font-size:14px}
+button:hover,a:hover{border-color:var(--mint)}
+button:disabled{opacity:.5;cursor:wait}
+.go{background:var(--mint);color:#ffffff;font-weight:650}
+input{width:100%;margin:10px 0;cursor:text}
+#grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;margin:24px 0}
+section,aside,dialog{background:#ffffff;border:1px solid var(--line);border-radius:18px;padding:20px;color:inherit}
+aside{padding:15px;align-self:start}
+aside h2{margin:4px 6px 12px}
+#list{max-height:58vh;overflow:auto}
+#list button{text-align:left;width:100%;margin:4px 0;padding:13px;border:1px solid transparent;background:#f5f8fa}
+#list .active{background:#e1f6ef;border-color:#269577}
+#list small{display:block;margin-top:4px;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+#links{font-size:13px;white-space:pre-line;line-height:2.2;color:var(--dim)}
+article{min-width:0;display:grid;gap:16px}
+#summary{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:center}
+video,#still{width:100%;display:block;border-radius:12px;aspect-ratio:4/3;background:#e8eff2;object-fit:contain}
+.alert{color:#b31d39}
+.tag{display:inline-block;border-radius:7px;padding:3px 9px;background:#ffecef;color:#ac1732;font-size:13px}
+#headline{font-size:24px;margin:9px 0}
+#local{color:#304957;line-height:1.85}
+#frames,#nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:15px}
+#frames img{width:100%;border-radius:10px;display:block;cursor:zoom-in}
+#frames small{display:block;margin-top:5px;text-align:center}
+#nodes div{border-radius:9px;background:#f1f5f8;padding:12px;position:relative}
+#nodes div:not(:last-child):after{content:'›';position:absolute;right:-10px;top:26%;color:#667d8c}
+#nodes small{display:block;margin-top:4px}
+#nodes .done{background:#e1f6ef;color:var(--mint)}
+#result{padding:15px;border-left:3px solid #5984bf;margin:17px 0 10px;background:#eff5fd;white-space:pre-line;overflow-wrap:anywhere}
+#chart{display:block;width:100%;height:64px;margin:10px 0}
+summary{cursor:pointer;color:#215c91}
+pre{font:13px/1.65 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{width:min(510px,94%);box-shadow:0 0 50px #142f4333}
+dialog::backdrop{background:#102b3e66}
+dialog p{margin:12px 0}
+#notice{background:#b92139;color:white;padding:12px 20px;margin-top:16px;border-radius:10px}
+#zoom img{width:100%}
+#badge{letter-spacing:2px;font:12px monospace;color:var(--mint)}
+[hidden]{display:none!important}
+
+html{color-scheme:light}
+
+section,aside{min-width:0;box-shadow:0 3px 12px #183c4e06}
+
+article>* > div,#nodes div,article{min-width:0}
+
+#list button:hover{border-color:#62ac9b}
+
+#list .active{box-shadow:inset 3px 0 var(--mint);color:#075d4c;font-weight:650}
+
+#list .active small,#nodes .done small{color:#296451;font-weight:400}
+
+.go:hover{background:#045e4b}
+
+:focus-visible{outline:3px solid #157961;outline-offset:3px}
+
+#follow,#seen{margin-top:8px}
+
+#links{margin-bottom:10px}
+
+#result{color:#264568}
+
+#nodes div{overflow-wrap:anywhere}
+
+@media(max-width:930px){#grid{grid-template-columns:minmax(0,1fr)}
+#list{display:flex;gap:8px;overflow:auto}
+#list button{min-width:175px}
+aside hr{display:none}
+#links{margin-top:9px}
+header{padding-block:12px}
+}
+@media(max-width:670px){#summary{grid-template-columns:1fr}
+#frames,#nodes{grid-template-columns:repeat(2,1fr)}
+section{padding:14px}
+#badge{display:none}
+#nodes div:after{display:none}
+}
+
+@media(max-width:480px){
+header{gap:8px}
+header .row{width:100%}
+header .row>*{flex:1;text-align:center;padding:8px 4px}
+
+#grid{margin:14px 0;gap:14px}
+#headline{font-size:21px}
+
+#nodes div{padding:10px;font-size:14px}
+
+}
+
+
+#room{margin-top:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+#camBox{position:relative;min-width:0;aspect-ratio:4/3;background:#122635;overflow:hidden;border:4px solid #15664d;border-radius:16px;color:white}
+#camBox.warn{border-color:#d61a3a}
+#camBox img{width:100%;height:100%;display:block;object-fit:contain}
+#camBox .row{position:absolute;top:12px;left:12px;right:12px}
+#camBox span{font-size:13px;line-height:28px;border-radius:8px;padding:0 10px;background:#102632de;color:white}
+#camBox #now{position:absolute;bottom:10px;left:12px}
+#camBox.warn #now{background:#b31230}
+#gap{position:absolute;inset:40% 10%;text-align:center;color:#d4e6ef}
+#behavior h2{font-size:21px}#behavior p{margin:8px 0}
+#chain{background:#eff7f5;color:#16604e;padding:10px;border-radius:10px;font-size:14px;margin:14px 0}
+#actionResult{font-weight:600;font-size:18px;white-space:pre-line;margin:8px 0}
+#activityLog{max-height:110px;overflow:auto;color:#526478;font-size:13px}
+#behavior details{margin-top:12px}#behavior details pre{max-height:180px;overflow:auto}
+#controls{justify-content:start;margin:15px 0 5px}
+@media(max-width:900px){#room{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#room{padding:10px}#camBox .row{inset:5px 5px auto;gap:3px}#camBox span{font-size:11px;padding:0 5px}}
+</style>
+<header><h1><svg width="33" height="38" viewBox="0 0 40 44" fill="none" stroke="#08775f" stroke-width="3"><path d="M20 3L37 10Q39 32 20 41Q1 32 3 10Z"/><path d="M8 22H15L18 15L23 29L26 22H32"/></svg>松果守护 <span id="badge">PINEGUARD / 04</span></h1><div class="row"><button id="settings">设备与密钥</button></div></header>
+<main><div id="notice" role="alert" hidden></div><section id="room">
+<div id="camBox"><img id="camImage" hidden alt="松果 CAM 实时画面"><div id="gap">正在连接松果 CAM</div>
+<div class="row"><span id="camLabel">松果 CAM</span><span id="camRate"></span></div><span id="now"></span></div>
+<div id="behavior"><div class="row"><h2>MiniCPM 行为分析</h2><small id="watchStatus"></small></div>
+<p class="dim">本地骨架检测持续运行。MiniCPM 对比最近 4 帧，描述动作和姿势变化。</p>
+<div id="chain"></div><div id="actionResult"></div><p class="dim" id="recentTime"></p>
+<div id="controls" class="row"><button id="oneShot" class="go">分析当前动作</button><button id="watch">连续分析 5 分钟</button></div>
+<small id="policy">仅在确认后发送抽帧，视频流保留在本地。</small><div id="activityLog"></div>
+<details><summary>查看本次模型调用</summary><pre id="activityData"></pre></details></div></section>
+<div id="grid"><aside><h2>报警事件</h2><div id="list"></div><hr><h2>接收状态</h2><div id="links"></div><small>本机网页接收提醒，不会自动拨打求助电话。</small></aside>
+<article id="detail" hidden><section id="summary"><div><video controls playsinline muted id="movie"></video><img id="still" hidden></div><div>
+<div class="row"><span id="tag" class="tag"></span><small id="source"></small></div><h2 id="headline"></h2><p id="local"></p>
+<p id="follow" class="dim"></p><svg id="chart" viewBox="0 0 340 64" preserveAspectRatio="none"></svg><div class="row"><small>躯干倾角变化</small><small id="peak"></small></div>
+</div></section>
+<section><div class="row"><h2>事件关键帧</h2><small id="timing"></small></div><div id="frames"></div></section>
+<section id="notes" hidden><h2>样片画面核对 <small> · 依据完整回放，独立于 MiniCPM</small></h2><p id="seen"></p></section>
+<section><div class="row"><h2>MiniCPM 行为复盘</h2><button id="ask" class="go">分析本次事件</button></div><div id="nodes"></div><div id="result"></div><small>画面无法确认是否头晕、地面是否湿滑或是否受伤。请由现场人员核实。</small>
+<details><summary>查看模型输入说明与实际调用记录</summary><pre id="log"></pre></details></section></article>
+</div></main>
+<dialog id="cfg"><div class="row"><h2>设备与密钥</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<p>松果 CAM 通过已信任的 SSH 密钥连接。连接后接收最近事件及关键帧，保存在 Mac 服务内存。</p><input id="host" placeholder="设备 IP 或 camera.local"><div class="row"><button id="connect">连接松果 CAM</button><button id="off">断开连接</button></div><hr>
+<h2>面壁 MAP 密钥</h2><p class="dim">只保留在本机服务内存，重启后清空。保存不会发送图片。</p><input id="key" type="password" autocomplete="off" placeholder="输入 API Key"><div class="row"><button class="go" id="save">保存密钥</button><button id="clear">清除密钥</button></div><p id="message"></p></dialog>
+<dialog id="allow"><h2>确认使用 MiniCPM</h2><p id="allowText"></p><p>照片可能包含人脸和室内环境。请先取得入镜人员同意，调用可能消耗 MAP 额度。</p><div class="row"><button onclick="this.closest('dialog').close()">取消</button><button id="allowBtn" class="go">同意并开始</button></div></dialog>
+<dialog id="confirm"><h2>确认发送关键帧</h2><p id="consent"></p><p>请确认已获得入镜人员同意。图片可能包含人脸与室内环境，调用可能消耗 MAP 额度。</p><div class="row"><button onclick="this.closest('dialog').close()">取消</button><button class="go" id="yes">同意并分析本次</button></div></dialog>
+<dialog id="zoom" onclick="this.close()"><img id="photo"><small>点击关闭</small></dialog>
+<script>
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+let state,item,selected,signature,seq=-1,pending;
+async function api(path,data){let r=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});if(!r.ok)throw Error('请求失败，请检查输入或服务状态');return r.json()}
+function show(e){
+ let m=e.metrics,ai=e.ai||{},test=e.status==='测试',changed=item?.id!==e.id;item=e;
+ $('detail').hidden=false;put('tag',test?'测试回放 · 已触发':e.status);put('source',e.at);put('headline',e.reason);
+ const observations={
+ 'fall_test_01':'人物从床边向前移动，双臂伸出后上身落在床面，双腿短暂抬起。随后用手臂支撑，片尾仍趴在床上。',
+ 'fall_test_02':'人物向床边移动，身体迅速前倾，手臂先接触床面，随后趴卧。后半段逐渐用双手撑起上身，片尾未能确认已站稳。',
+ 'fall_test_03':'人物从站立转为前倾，双手撑住床面后上身压低，随后撑起、再次降低，最后移向床边。画面无法区分主动扑床和失去平衡。'};
+ $('notes').hidden=!test;put('seen',observations[e.id]||'');
+ put('timing',test?'从视频起点计时':'从首张关键帧计时');
+ put('local','本地检测 · '+e.suspect.toFixed(2)+' 秒进入疑似状态。'+(m.fast?'肩部快速下降，髋部同时降低。':'躯干倾斜后重心降低。')+(e.reason.includes('丢失')?'随后无法持续识别姿态。':'身体保持低位，未观察到恢复直立。')+e.trigger.toFixed(2)+' 秒触发报警。');
+ put('follow','肩部平均下降速度约 '+m.speed+' 个躯干长度/秒。'+(e.end?'报警后，躯干倾角最低降至 '+e.end[2]+'°，在 '+e.end[0]+' 秒时为 '+e.end[1]+'°。仅凭角度无法判断是否站起。':''));
+ put('peak','峰值 '+m.peak+'° · '+m.peakAt.toFixed(2)+' 秒');
+ let path='',down=false;for(let [t,a] of e.trace){if(a==null){down=false;continue}path+=(down?'L':'M')+(t/e.trigger*335+2)+' '+(60-a*.6);down=true}
+ $('chart').innerHTML='<path stroke="#dce5ea" d="M0 60H340 M0 33H340 M0 6H340"/><path fill="none" stroke="#08775f" stroke-width="2.4" d="'+path+'"/><path stroke="#ce3453" stroke-dasharray="4 3" d="M'+(e.suspect/e.trigger*335+2)+' 0v64"/>';
+ if(changed){
+ $('movie').hidden=!test;$('still').hidden=test;
+ if(test){$('movie').src='/video/'+e.id+'.mp4';$('movie').onloadedmetadata=()=>{$('movie').currentTime=e.suspect}}else{$('movie').pause();$('still').src='data:image/jpeg;base64,'+e.frames.at(-1)[1]}
+ $('frames').replaceChildren();e.frames.forEach(([t,b],i)=>{let box=document.createElement('div'),pic=new Image(),label=document.createElement('small');pic.src='data:image/jpeg;base64,'+b;pic.onclick=()=>{$('photo').src=pic.src;$('zoom').showModal()};label.textContent=t.toFixed(2)+'s · '+(i===e.frames.length-1?'报警':['事前','姿态变化','持续观察'][i]);box.append(pic,label);$('frames').append(box)})}
+ $('nodes').replaceChildren();['姿态检测','选择关键帧','MiniCPM-V','行为分析'].forEach((title,i)=>{let n=document.createElement('div'),sub=document.createElement('small');n.textContent=(i+1)+'　'+title;sub.textContent=['YOLO · 本地',e.frames.length+' 张图片',ai.stage||'未请求',ai.answer?'校验通过':'等待模型返回'][i];n.append(sub);if(i<2||ai.answer)n.className='done';$('nodes').append(n)});
+ $('ask').disabled=ai.stage==='分析中';put('ask',!state.key?'配置 MAP 密钥':ai.answer?'重新分析':'分析本次事件');
+ let a=ai.answer;put('result',a?'MiniCPM 复盘结果\n事前动作　'+a.before+'　 → 　'+a.motion+'　 → 　'+a.after+'\n支撑面　'+a.surface+'　　周围环境　'+a.floor:ai.error|| (ai.stage==='分析中'?'已发出请求，正在等待模型返回。':'尚未调用 MiniCPM。上方为本地姿态判定，关键帧尚未发送。'));
+ put('log',state.model+'  /  MAP\n'+state.prompt+'\n\n'+JSON.stringify(ai,null,2))
+}
+async function sync(){
+ let s=await api('state');state=s;put('links','松果 CAM　'+s.links.CAM+'\nMac　'+s.links.Mac+'\nMAP　'+(s.key?'已配置':'未配置'));
+ let live=s.items.filter(e=>e.seq).reverse(),all=live.concat(s.items.filter(e=>!e.seq)),alerts=live.filter(e=>e.status==='待确认');
+ $('notice').hidden=!alerts.length;if(alerts.length)put('notice','摔倒危险 · '+alerts.length+' 条待确认　'+alerts[0].origin+'　'+alerts[0].at+'　请到场查看并在设备端解除。');
+ if(live.length&&live[0].seq>seq){selected=live[0].id;seq=live[0].seq}
+ if(!all.some(e=>e.id===selected))selected=all[0]?.id;
+ let sig=JSON.stringify([s.items,s.key,selected]);if(sig===signature)return;
+ $('list').replaceChildren();all.forEach(e=>{let b=document.createElement('button'),sub=document.createElement('small');b.textContent=e.seq?e.origin+' · '+e.status:'测试视频 '+e.id.slice(-2);sub.textContent=e.seq?e.at:e.trigger.toFixed(2)+' 秒报警 · '+(e.ai?.stage||'本地检测');b.append(sub);b.className=e.id===selected?'active':'';b.onclick=()=>{selected=e.id;sync()};$('list').append(b)});
+ if(selected){let e=await api('item/'+selected);if(e.id!==selected)return;show(e)}signature=sig;
+}
+$('settings').onclick=()=>{$('host').value=state.host;put('message','');$('cfg').showModal()};
+for(let id of ['save','clear','connect','off'])$(id).onclick=async()=>{try{
+ if(id==='save'||id==='clear'){if(id==='save'&&!$('key').value.trim())throw Error('请输入密钥');await api('key',{value:id==='save'?$('key').value:''});$('key').value=''}
+ else await api('connect',{host:id==='off'?'':$('host').value||'camera.local'});
+ await sync();$('cfg').close()}catch(e){put('message',e.message)}};
+$('ask').onclick=()=>{if(!state.key)return $('settings').click();pending=item.id;put('consent','将本次 '+item.at+' 的 '+item.frames.length+' 张图片发送至面壁 MAP。');$('confirm').showModal()};
+$('yes').onclick=async()=>{$('confirm').close();try{await api('analyze',{id:pending,consent:true});await sync()}catch(e){alert(e.message)}};
+let camState,requested,previewURL;
+async function drawCamera(){
+ try{
+  if(camState?.online&&!document.hidden){
+   let r=await fetch('/camera.jpg',{cache:'no-store'});
+   if(r.ok){
+    const u=URL.createObjectURL(await r.blob());
+    $('camImage').src=u;
+    if(previewURL)URL.revokeObjectURL(previewURL);
+    previewURL=u;
+   }
+  }
+ }catch{}
+ setTimeout(drawCamera,115)
+}
+async function cameraStatus(){
+ try{
+  const c=camState=await api('camera'),j=c.info,a=c.history[0],v=a?.answer;
+  $('camImage').hidden=!c.online;$('gap').hidden=c.online;put('gap',c.status);
+  $('camBox').classList.toggle('warn',!!j.alarm);
+  put('camLabel','松果 CAM · '+(c.online?'实时':'未推流'));
+  put('camRate',c.online?c.fps+' FPS　'+new Date().toLocaleTimeString():'等待连接');
+  put('now',c.online?('YOLO　'+j.count+' 人　'+(j.angle==null?'倾角未知':Math.round(j.angle)+'°')+'　'+(j.demo?'模拟报警':j.alarm?(j.rearmed?'警报待解除 · 已恢复检测':'摔倒危险'):j.state==='SUSPECT'?'疑似摔倒':j.count>1?'多人入镜':j.count?'监测中':'未检测到人体')):'');
+  put('chain','画面采样 '+c.frames+'/4　→　MiniCPM-V 4.7　→　'+c.progress);
+  put('watchStatus',c.remaining?'剩余 '+c.remaining+' 秒':'手动模式');
+  put('actionResult',v?v.before+'　→　'+v.motion+'　→　'+v.after+'\n支撑面 · '+v.support:a?.error|| (c.busy?'模型正在分析…':state?.key?'等待分析当前动作':'请先配置 MAP 密钥'));
+  put('recentTime',a?'最近一次 · '+a.at+' 前 '+a.span+' 秒的画面，耗时 '+a.elapsed+' 秒':'暂无模型结果');
+  put('activityLog',c.history.slice(1).map(e=>e.at+'　'+(e.answer?.motion||e.error)).join(' ｜ '));
+  put('activityData',c.model+' · 面壁 MAP\n'+JSON.stringify(a||{},null,2));
+  put('oneShot',state?.key?'分析当前动作':'配置 MAP 密钥');
+  put('watch',c.remaining?'停止连续分析':'连续分析 5 分钟');
+  $('oneShot').disabled=!!state?.key&&(c.busy||c.frames<4||!!c.remaining);
+  $('watch').disabled=!c.remaining&&(c.busy||c.frames<4);
+  put('policy',c.remaining?'每 15 秒抽取 4 帧，关闭页面后本轮仍会运行，点击停止可取消后续调用。':'确认后才会发送抽帧，视频流保留在本地。');
+ }catch{
+  camState=null;$('camImage').hidden=true;$('gap').hidden=false;put('gap','视频连接中断');put('now','');put('camLabel','松果 CAM · 离线');put('camRate','');
+ }
+ setTimeout(cameraStatus,550)
+}
+async function analyzeMode(mode){
+ if(mode!=='stop'&&!state?.key)return $('settings').click();
+ if(mode==='stop'){await api('behavior',{mode});return}
+ requested=mode;put('allowText',mode==='auto'?'向面壁 MAP 发送实时画面的关键帧。每 15 秒最多发送 4 张，5 分钟后停止。关闭页面不会立即取消。':'仅将最近 4 张松果 CAM 画面发送至面壁 MAP 分析本次动作。');$('allow').showModal()
+}
+$('oneShot').onclick=()=>analyzeMode('once');
+$('watch').onclick=()=>analyzeMode(camState?.remaining?'stop':'auto');
+$('allowBtn').onclick=async()=>{$('allow').close();try{await api('behavior',{mode:requested,consent:true})}catch(e){alert(e.message)}};
+cameraStatus();drawCamera();
+async function loop(){try{await sync()}catch(e){$('notice').hidden=false;put('notice','事件服务连接中断，当前画面可能过期。')}setTimeout(loop,1000)}loop();
+</script></html>

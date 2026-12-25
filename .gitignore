@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env*
+*.key
+.pineguard-key
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.sock
+*.log
+events.json

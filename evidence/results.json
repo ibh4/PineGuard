@@ -1,0 +1,351 @@
+{
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "events": [
+    {
+      "at": "2026-12-25 00:15:47",
+      "reason": "快速下沉后持续低位",
+      "status": "已解除",
+      "metrics": {
+        "peak": 82.1,
+        "peakAt": 0.9,
+        "speed": 1.83,
+        "start": 0.0,
+        "fast": true,
+        "drop": 1.04,
+        "hip": 0.48,
+        "ratio": 3.55
+      },
+      "trigger": 2.18,
+      "suspect": 0.68,
+      "trace": [
+        [
+          0.0,
+          10.7,
+          1
+        ],
+        [
+          0.33,
+          29.1,
+          1
+        ],
+        [
+          0.68,
+          73.0,
+          1
+        ],
+        [
+          0.9,
+          82.1,
+          1
+        ],
+        [
+          1.21,
+          71.8,
+          1
+        ],
+        [
+          1.52,
+          66.7,
+          1
+        ],
+        [
+          1.84,
+          67.5,
+          1
+        ],
+        [
+          2.18,
+          63.2,
+          1
+        ]
+      ]
+    },
+    {
+      "at": "2026-12-25 00:16:54",
+      "reason": "快速下沉后持续低位",
+      "status": "已解除",
+      "metrics": {
+        "peak": 81.9,
+        "peakAt": 0.88,
+        "speed": 2.36,
+        "start": 0.0,
+        "fast": true,
+        "drop": 1.22,
+        "hip": 0.87,
+        "ratio": 3.06
+      },
+      "trigger": 2.13,
+      "suspect": 0.65,
+      "trace": [
+        [
+          0.0,
+          16.1,
+          1
+        ],
+        [
+          0.3,
+          44.9,
+          1
+        ],
+        [
+          0.65,
+          80.5,
+          1
+        ],
+        [
+          0.88,
+          81.9,
+          1
+        ],
+        [
+          1.18,
+          66.7,
+          1
+        ],
+        [
+          1.48,
+          62.8,
+          2
+        ],
+        [
+          1.81,
+          59.3,
+          2
+        ],
+        [
+          2.13,
+          56.0,
+          2
+        ]
+      ]
+    },
+    {
+      "at": "2026-12-25 00:18:09",
+      "reason": "快速下沉后持续低位",
+      "status": "已解除",
+      "metrics": {
+        "peak": 82.8,
+        "peakAt": 0.91,
+        "speed": 1.48,
+        "start": 0.0,
+        "fast": true,
+        "drop": 1.0,
+        "hip": 0.56,
+        "ratio": 3.04
+      },
+      "trigger": 2.32,
+      "suspect": 0.91,
+      "trace": [
+        [
+          -0.0,
+          0.2,
+          1
+        ],
+        [
+          0.3,
+          11.5,
+          1
+        ],
+        [
+          0.6,
+          34.9,
+          1
+        ],
+        [
+          0.91,
+          82.8,
+          1
+        ],
+        [
+          1.24,
+          80.1,
+          1
+        ],
+        [
+          1.6,
+          67.0,
+          1
+        ],
+        [
+          1.79,
+          57.5,
+          1
+        ],
+        [
+          2.11,
+          58.1,
+          1
+        ],
+        [
+          2.32,
+          54.3,
+          1
+        ]
+      ],
+      "ai": {
+        "usage": {
+          "prompt_tokens": 1373,
+          "total_tokens": 1426,
+          "completion_tokens": 53,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 1088,
+            "multimodal_tokens": {
+              "image": 1028
+            }
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "stage": "完成",
+        "answer": {
+          "before": "站立中",
+          "motion": "向前失衡",
+          "floor": "未见明显异常",
+          "after": "趴卧并用手支撑",
+          "surface": "床面"
+        },
+        "seconds": 1.06,
+        "request_suffix": "5d7535"
+      }
+    }
+  ],
+  "activity": [
+    {
+      "at": "00:12:53",
+      "span": 2.7,
+      "answer": {
+        "before": "未见人物",
+        "motion": "未见人物",
+        "after": "未见人物",
+        "support": "未见接触"
+      },
+      "usage": {
+        "prompt_tokens": 1384,
+        "total_tokens": 1413,
+        "completion_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 1088,
+          "multimodal_tokens": {
+            "image": 1028
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed": 0.7,
+      "request_suffix": "2c4b0a"
+    },
+    {
+      "at": "00:12:38",
+      "span": 2.6,
+      "answer": {
+        "before": "躺卧",
+        "motion": "基本不动",
+        "after": "躺卧",
+        "support": "床"
+      },
+      "usage": {
+        "prompt_tokens": 1384,
+        "total_tokens": 1423,
+        "completion_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 1088,
+          "multimodal_tokens": {
+            "image": 1028
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed": 1.36,
+      "request_suffix": "444b49"
+    },
+    {
+      "at": "00:12:23",
+      "span": 2.6,
+      "answer": {
+        "before": "未见人物",
+        "motion": "进入画面",
+        "after": "站立",
+        "support": "地面"
+      },
+      "usage": {
+        "prompt_tokens": 1384,
+        "total_tokens": 1411,
+        "completion_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 1088,
+          "multimodal_tokens": {
+            "image": 1028
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed": 0.86,
+      "request_suffix": "85ba77"
+    },
+    {
+      "at": "00:12:07",
+      "span": 2.8,
+      "answer": {
+        "before": "未见人物",
+        "motion": "未见人物",
+        "after": "未见人物",
+        "support": "未见接触"
+      },
+      "usage": {
+        "prompt_tokens": 1384,
+        "total_tokens": 1424,
+        "completion_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 1088,
+          "multimodal_tokens": {
+            "image": 1028
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed": 0.75,
+      "request_suffix": "ef719f"
+    },
+    {
+      "at": "00:10:09",
+      "span": 2.7,
+      "answer": {
+        "before": "未见人物",
+        "motion": "基本不动",
+        "after": "未见人物",
+        "support": "未见接触"
+      },
+      "usage": {
+        "prompt_tokens": 1384,
+        "total_tokens": 1413,
+        "completion_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 1088,
+          "multimodal_tokens": {
+            "image": 1028
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed": 0.95,
+      "request_suffix": "35a960"
+    }
+  ]
+}
